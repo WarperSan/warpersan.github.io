@@ -48,6 +48,13 @@
                 tag="PHP"
                 readTime={Temporal.Duration.from({ minutes: 5 })}
             />
+            <ArticleItem
+                href={resolve("/pages/articles/compact-chess")}
+                title="Compacting Chess"
+                description="How to represent a chess board in the smallest amount of bits possible."
+                tag="Optimization"
+                readTime={Temporal.Duration.from({ minutes: 5 })}
+            />  
         </div>
     </section>
 

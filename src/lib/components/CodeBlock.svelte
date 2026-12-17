@@ -48,6 +48,8 @@
                 return { code: "csharp", name: "C#" };
             case "php":
                 return { code: "php", name: "PHP" };
+            case "txt":
+                return { code: "txt", name: "Text" };
             default:
                 return { code: lang, name: lang };
         }
