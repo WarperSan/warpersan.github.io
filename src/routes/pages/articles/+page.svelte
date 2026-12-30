@@ -12,7 +12,7 @@
 <article>
     <section>
         <h1>Articles</h1>
-        <p class="text-[var(--text-secondary)]">
+        <p>
             A collection of technical articles I have written.
         </p>
 
