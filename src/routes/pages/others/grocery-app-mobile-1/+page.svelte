@@ -1,7 +1,7 @@
 <script>
-    import { asset } from "\$app/paths";
-
+    import { asset } from "$app/paths";
 </script>
+
 <svelte:head>
     <title>Grocery App</title>
     <link rel="icon" href="" type="image/x-icon" />
@@ -27,9 +27,10 @@
             you can find the source code
             <a
                 href="https://github.com/WarperSanPlus/PFI-Mobile1"
-                text="Source Code"
-                target="_blank">here</a
-            >.
+                target="_blank"
+            >
+                here
+            </a>.
         </p>
     </section>
     <section>
@@ -46,7 +47,9 @@
 
         <video
             controls
-            src={asset("/assets/videos/pages/grocery-app-mobile-1/Showcase.mp4")}
+            src={asset(
+                "/assets/videos/pages/grocery-app-mobile-1/Showcase.mp4",
+            )}
         ></video>
     </section>
     <section>
@@ -63,9 +66,9 @@
     <section>
         <h2>Login Screen</h2>
         <p>
-            The login screen is pretty much "unless" <side-note
-                >It works, but it doesn't connect the user to anything</side-note
-            >. Here, you can do two things:
+            The login screen is pretty much "unless" <side-note>
+                It works, but it doesn't connect the user to anything
+            </side-note>. Here, you can do two things:
         </p>
 
         <ol>
@@ -76,15 +79,17 @@
         <p>
             In the current state of the project, the credentials are not so
             important. In fact, the username does not matter. The only important
-            thing is the password <side-note
-                >The password is "Password"</side-note
-            >. If you wanted to make this a real app, you just need to link that
-            to a database and the login should be working great.
+            thing is the password <side-note>
+                The password is "Password"
+            </side-note>. If you wanted to make this a real app, you just need
+            to link that to a database and the login should be working great.
         </p>
 
         <video
             controls
-            src={asset("/assets/videos/pages/grocery-app-mobile-1/LoginShowcase.mp4")}
+            src={asset(
+                "/assets/videos/pages/grocery-app-mobile-1/LoginShowcase.mp4",
+            )}
         ></video>
 
         <p>

@@ -83,7 +83,7 @@
         <p>
             This is something that the teacher really didn't ask for. I just
             felt like doing it. Therefore, I made a system that allows me to
-            load the controls of the player via a file. This complexifies the
+            load the controls of the player via a file. This complexes the
             code, but allows a new dimension of customizability to the game.
         </p>
 
