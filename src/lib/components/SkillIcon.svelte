@@ -31,6 +31,7 @@
         ["html", { iconClass: "devicon-html5-plain", text: "HTML" }],
         ["css", { iconClass: "devicon-css3-plain", text: "CSS" }],
         ["python", { iconClass: "devicon-python-plain", text: "Python" }],
+        ["svelte", { iconClass: "devicon-svelte-plain", text: "Svelte" }],
         ["bash", { iconClass: "devicon-bash-plain", text: "Bash" }],
         [
             "markdown",
@@ -128,6 +129,8 @@
                 text: "Unreal Engine",
             },
         ],
+        ["godot", { iconClass: "devicon-godot-plain", text: "Godot" }],
+        ["github-actions", { iconClass: "devicon-githubactions-plain", text: "GitHub Actions" }],
     ]);
 
     const { skill }: Props = $props();

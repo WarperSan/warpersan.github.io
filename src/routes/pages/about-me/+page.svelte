@@ -46,10 +46,10 @@
                 <div class="skills">
                     <SkillIcon skill="unity" />
                     <SkillIcon skill="unreal" />
+                    <SkillIcon skill="godot" />
+                    <SkillIcon skill="svelte" />
                     <SkillIcon skill="nodejs" />
                     <SkillIcon skill="react" />
-                    <SkillIcon skill="codeigniter" />
-                    <SkillIcon skill="jquery" />
                 </div>
             </div>
 
@@ -66,9 +66,9 @@
                 <div class="skills">
                     <SkillIcon skill="git" />
                     <SkillIcon skill="github" />
+                    <SkillIcon skill="github-actions" />
                     <SkillIcon skill="docker" />
                     <SkillIcon skill="swagger" />
-                    <SkillIcon skill="sonarqube" />
                 </div>
             </div>
 
