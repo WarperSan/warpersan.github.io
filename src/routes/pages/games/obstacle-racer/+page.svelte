@@ -42,7 +42,7 @@
     <section>
         <h1>Goal</h1>
         <p>
-            Once every player reached the goal <side-note></side-note>
+            Once every player reached the goal <side-note>
                 or the 60 seconds timer has ended
             </side-note>, the player who arrived first can place one of
             obstacles offered. Its goal is to place the obstacle where it will
