@@ -1,7 +1,7 @@
 <script>
     import CodeBlock from "$lib/components/CodeBlock.svelte";
-
 </script>
+
 <svelte:head>
     <title>SQL Manager</title>
     <link rel="icon" href="" type="image/x-icon" />
@@ -27,7 +27,7 @@
             complex, I've made something even more complex. I made a class that
             helps with the communication with the server:
         </p>
-
+        <!-- prettier-ignore -->
         <CodeBlock lang="csharp">
 using System;
 using System.Collections.Generic;

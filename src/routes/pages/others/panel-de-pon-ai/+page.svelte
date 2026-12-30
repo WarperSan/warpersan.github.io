@@ -1,7 +1,7 @@
 <script>
-    import { asset } from "\$app/paths";
-
+    import { asset } from "$app/paths";
 </script>
+
 <svelte:head>
     <title>Panel de Pon - AI</title>
     <link rel="icon" href="" type="image/x-icon" />
@@ -24,9 +24,9 @@
             At the start of 2024, I was fascinated with AI. More specifically,
             genetic algorithms. I watched countless videos on YouTube that
             explains, showcases and makes genetic algorithms. I decided to make
-            my own to play an old game: <strong
-                >Panel de pon / Tetris Attack</strong
-            >
+            my own to play an old game: <strong>
+                Panel de pon / Tetris Attack
+            </strong>
             (<i>the name depends on the version of the game</i>).
         </p>
     </section>
@@ -72,7 +72,9 @@
         </p>
 
         <img
-            src={asset("/assets/images/pages/panel-de-pon-ai/data-optimizing.png")}
+            src={asset(
+                "/assets/images/pages/panel-de-pon-ai/data-optimizing.png",
+            )}
             title="Data optimizing"
         />
 
@@ -105,9 +107,9 @@
 
         <p>
             Not much to say other that it was a pain to manage timers and
-            states. Each block has a timer linked to it <i
-                >basically two 2D arrays</i
-            > and all the timers are updated at once. I remember struggling with
+            states. Each block has a timer linked to it <i>
+                basically two 2D arrays
+            </i> and all the timers are updated at once. I remember struggling with
             it, because blocks would match while falling or fall through matched
             blocks.
         </p>
@@ -131,14 +133,14 @@
         <h1>Conclusion</h1>
         <p>
             Sadly, this is where the project ends. I never actually implemented
-            the genetic algorithm in this project <i
-                >probably a combination of lack of motivation and school work</i
-            >. Moreover, I lost all the code in an attempt to censor my name
+            the genetic algorithm in this project <i>
+                probably a combination of lack of motivation and school work
+            </i>. Moreover, I lost all the code in an attempt to censor my name
             from the system path
-            <i
-                >don't try to change the name of your user folder AND MAKE
-                BACKUPS</i
-            >. I'm still very lucky that I was able to show code.
+            <i>
+                don't try to change the name of your user folder AND MAKE
+                BACKUPS
+            </i>. I'm still very lucky that I was able to show code.
         </p>
     </section>
 </article>

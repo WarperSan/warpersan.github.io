@@ -1,9 +1,12 @@
 <script>
-    import { asset } from "\$app/paths";
-
+    import { asset } from "$app/paths";
 </script>
+
 <svelte:head>
-    <link href={asset("/styles/pages/dds-convert/file-items.css")} rel="stylesheet" />
+    <link
+        href={asset("/styles/pages/dds-convert/file-items.css")}
+        rel="stylesheet"
+    />
     <script src={asset("/scripts/pages/dds-convert/BinaryReader.js")}></script>
     <script src={asset("/scripts/pages/dds-convert/Converter.js")}></script>
     <script src={asset("/scripts/pages/dds-convert/FileItem.js")}></script>

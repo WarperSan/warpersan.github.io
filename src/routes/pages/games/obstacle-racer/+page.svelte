@@ -42,13 +42,13 @@
     <section>
         <h1>Goal</h1>
         <p>
-            Once every player reached the goal <side-note
-                >or the 60 seconds timer has ended</side-note
-            >, the player who arrived first can place one of obstacles offered.
-            Its goal is to place the obstacle where it will block other players
-            without blocking themselves. As the game progresses, it gets harder
-            to reach the end. Sadly, I didn't have time to implement a bomb in
-            order to destroy other obstacles.
+            Once every player reached the goal <side-note></side-note>
+                or the 60 seconds timer has ended
+            </side-note>, the player who arrived first can place one of
+            obstacles offered. Its goal is to place the obstacle where it will
+            block other players without blocking themselves. As the game
+            progresses, it gets harder to reach the end. Sadly, I didn't have
+            time to implement a bomb in order to destroy other obstacles.
         </p>
     </section>
     <section>
@@ -57,14 +57,14 @@
             Something interesting with this project is how I converted a
             weakness into a strength. Since I can't draw, I decided to use a
             simple monochrome art style. However, this allowed me to use colors
-            in an interesting way: <strong
-                >player identification and power</strong
-            >. Since all players share the same sprite, I needed a way to
-            differentiate the different players. I came up with a simple detail
-            on the player's sprite, the flower. Each player has a flower on
-            their head that changes color depending on the player. It was really
-            easy to change the colors used and the flower contrasts a lot with
-            the simple black-white art style:
+            in an interesting way: <strong>
+                player identification and power
+            </strong>. Since all players share the same sprite, I needed a way
+            to differentiate the different players. I came up with a simple
+            detail on the player's sprite, the flower. Each player has a flower
+            on their head that changes color depending on the player. It was
+            really easy to change the colors used and the flower contrasts a lot
+            with the simple black-white art style:
         </p>
 
         <img
@@ -93,9 +93,9 @@
         <h1>Accomplishments</h1>
         <p>
             This project allowed me to learn how multiplayer works and to become
-            more familiar with Unity. It also gave me an OC that I named "Mono" <side-note
-                >short for monochrome</side-note
-            >.
+            more familiar with Unity. It also gave me an OC that I named "Mono" <side-note>
+                short for monochrome
+            </side-note>.
         </p>
 
         <img

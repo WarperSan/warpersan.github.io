@@ -51,6 +51,7 @@
             Without it, every tile <b>needs</b> a piece. This leaves us with this
             dataset:
         </p>
+        <!-- prettier-ignore -->
         <CodeBlock lang="txt">
 Empty: 0b000
 Pawn: 0b001
@@ -124,6 +125,7 @@ Unused: 0b111
             efficient. In a more classic approach, each tile would be store like
             this:
         </p>
+        <!-- prettier-ignore -->
         <CodeBlock lang="csharp">
 struct Tile
 &lbrace;
@@ -143,11 +145,12 @@ struct Tile
                 D
             </code>: <code>0b1010</code>. To find our information, we need to do
             bitwise operations and apply bit masks. More specifically, we need
-            to use one right bitshift (<code>&gt;&gt;</code>) and two masks (<code>
+            to use one right bit shift (<code>&gt;&gt;</code>) and two masks (<code>
                 D & 0b1
             </code>
             and <code>D & 0b111</code>) to read the data as a white knight.
         </p>
+        <!-- prettier-ignore -->
         <CodeBlock lang="txt">
 X for garbage data
 

@@ -1,7 +1,7 @@
 <script>
-    import { asset } from "\$app/paths";
-
+    import { asset } from "$app/paths";
 </script>
+
 <svelte:head>
     <title>Zelda Project</title>
     <link rel="icon" href="" type="image/x-icon" />
@@ -28,8 +28,10 @@
             fight. You can find the source code
             <a
                 href="https://github.com/WarperSan/Zelda-Project"
-                text="Source Code">here</a
-            >.
+                text="Source Code"
+            >
+                here
+            </a>.
         </p>
     </section>
     <section>

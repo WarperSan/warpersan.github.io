@@ -1,7 +1,7 @@
 <script>
-    import { asset } from "\$app/paths";
-
+    import { asset } from "$app/paths";
 </script>
+
 <svelte:head>
     <title>Procedural Snake</title>
     <link rel="icon" href="" type="image/x-icon" />
@@ -38,8 +38,10 @@
             a procedurally generated snake with walls. You can find the source code
             <a
                 href="https://github.com/WarperSanPlus/Snake-Procedural"
-                text="Source Code">here</a
-            >.
+                text="Source Code"
+            >
+                here
+            </a>.
         </p>
 
         <img
@@ -93,7 +95,9 @@
         </p>
 
         <img
-            src={asset("/assets/images/pages/snake-procedural/blurry_noise_map.png")}
+            src={asset(
+                "/assets/images/pages/snake-procedural/blurry_noise_map.png",
+            )}
             title="Blurry Noise Map"
         />
     </section>
@@ -131,9 +135,9 @@
             is spawned at the same position, even if there is a wall. This is
             the reason why I stopped to work on this. It is really hard to find
             the best position to spawn the player in when the walls are
-            completely random. Even the food can spawn in an unreachable spot <i
-                >where the player can't exit without dying</i
-            >.
+            completely random. Even the food can spawn in an unreachable spot <i>
+                where the player can't exit without dying
+            </i>.
         </p>
     </section>
 </article>

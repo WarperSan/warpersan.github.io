@@ -1,8 +1,8 @@
 <script>
     import { asset } from "$app/paths";
     import WebGLPlayer from "$lib/components/WebGLPlayer.svelte";
-
 </script>
+
 <svelte:head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -31,8 +31,10 @@
         <p>
             This project was made as a project for school. Along with a <a
                 href="https://github.com/HJETT"
-                target="_blank">colleague</a
-            >, we created a clone of <i>Touhou</i>.
+                target="_blank"
+            >
+                colleague
+            </a>, we created a clone of <i>Touhou</i>.
         </p>
         <p>
             The game randomly picks a wave from the built-in waves. There is
@@ -43,8 +45,10 @@
             enemies and new projectiles without having to heavily modify the
             systems. You can take a look at the source code <a
                 href="https://github.com/WarperSanPlus/TP3-SpaceShooter"
-                target="_blank">here</a
-            >.
+                target="_blank"
+            >
+                here
+            </a>.
         </p>
     </section>
     <section>
@@ -66,8 +70,9 @@
         <p>
             If you want to download the game or support it, you can find it <a
                 href="https://warpersan.itch.io/touhou-from-wish"
-                >here</a
-            >.
+            >
+                here
+            </a>.
         </p>
     </section>
 </article>

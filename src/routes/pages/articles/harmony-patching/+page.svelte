@@ -26,42 +26,54 @@
     <section>
         <h1>Harmony Patching Guide</h1>
         <p>
-            <a href="https://harmony.pardeike.net/index.html">Harmony</a> is a library that allows
-            developers to alter the functionality of C# applications at runtime.
+            <a href="https://harmony.pardeike.net/index.html">Harmony</a> is a library
+            that allows developers to alter the functionality of C# applications
+            at runtime.
         </p>
         <p>
             This is a simplified overview. For the full reference, see the
-            <a href="https://harmony.pardeike.net/articles/intro.html" target="_blank">official documentation</a>.
+            <a
+                href="https://harmony.pardeike.net/articles/intro.html"
+                target="_blank"
+            >
+                official documentation
+            </a>.
         </p>
     </section>
 
     <section>
         <h2>What is Patching?</h2>
         <p>
-            <a href="https://en.wikipedia.org/wiki/Monkey_patch" target="_blank">Patching</a> is the act of altering
-            an existing function at runtime.
+            <a
+                href="https://en.wikipedia.org/wiki/Monkey_patch"
+                target="_blank"
+            >
+                Patching
+            </a> is the act of altering an existing function at runtime.
         </p>
         <p>
-            As opposed to recompilation, patching allows developers to apply changes and fixes to a program that is already released.
-            This can be done for small bug fixes, security updates or modding the program.
+            As opposed to recompilation, patching allows developers to apply
+            changes and fixes to a program that is already released. This can be
+            done for small bug fixes, security updates or modding the program.
         </p>
     </section>
 
     <section>
         <h2>How to Create Patches?</h2>
         <p>
-            Now that patching is familiar territory, we can move on to writing our first patches.
+            Now that patching is familiar territory, we can move on to writing
+            our first patches.
         </p>
         <NoticeTip>
-            The following methods reflect a preferred style. Other valid approaches exist.
+            The following methods reflect a preferred style. Other valid
+            approaches exist.
         </NoticeTip>
         <p>
-            Patches can be located anywhere in the project. For convenience, patches will often be
-            stored inside the <code>Patches/</code> folder. 
+            Patches can be located anywhere in the project. For convenience,
+            patches will often be stored inside the <code>Patches/</code> folder.
         </p>
-        <p>
-            Next, create a class to hold the patches for each type:
-        </p>
+        <p>Next, create a class to hold the patches for each type:</p>
+        <!-- prettier-ignore -->
         <CodeBlock lang="csharp">
 [HarmonyPatch(typeof(SomeClass))]
 class SomeClass_Patches
@@ -70,11 +82,11 @@ class SomeClass_Patches
 &rbrace;
         </CodeBlock>
         <p>
-            Grouping patches this way keeps related code together, improving readability and maintainability.
+            Grouping patches this way keeps related code together, improving
+            readability and maintainability.
         </p>
-        <p>
-            Finally, add patch methods inside the class as needed:
-        </p>
+        <p>Finally, add patch methods inside the class as needed:</p>
+        <!-- prettier-ignore -->
         <CodeBlock lang="csharp">
 [HarmonyPatch(typeof(SomeClass))]
 class SomeClass_Patches
@@ -97,15 +109,15 @@ class SomeClass_Patches
     <section>
         <h2>How to Apply Patches?</h2>
         <p>
-            For patches to work, they need to be manually applied first. Harmony offers
-            ways to apply patches automatically.
+            For patches to work, they need to be manually applied first. Harmony
+            offers ways to apply patches automatically.
         </p>
         <NoticeTip>
-            The following methods reflect a preferred style. Other valid approaches exist.
+            The following methods reflect a preferred style. Other valid
+            approaches exist.
         </NoticeTip>
-        <p>
-            The first step is to create a new instance of Harmony:
-        </p>
+        <p>The first step is to create a new instance of Harmony:</p>
+        <!-- prettier-ignore -->
         <CodeBlock lang="csharp">
 static void ApplyPatches()
 &lbrace;
@@ -113,12 +125,14 @@ static void ApplyPatches()
 &rbrace;
         </CodeBlock>
         <NoticeTip>
-            The identifier passed to the instance must be unique to your project.
-            It allows other developers to apply their patches before or after yours.
+            The identifier passed to the instance must be unique to your
+            project. It allows other developers to apply their patches before or
+            after yours.
         </NoticeTip>
         <p>
             The simplest way is to call <code>PatchAll()</code>:
         </p>
+        <!-- prettier-ignore -->
         <CodeBlock lang="csharp">
 static void ApplyPatches()
 &lbrace;
@@ -127,15 +141,19 @@ static void ApplyPatches()
 &rbrace;
         </CodeBlock>
         <p>
-            This will automatically detect and apply all patches found in the project.
+            This will automatically detect and apply all patches found in the
+            project.
         </p>
         <p>
-            Although this method is useful, it can lead to issues when dealing with soft
-            dependencies. Some types might not exist at runtime, which could lead to crashes.
+            Although this method is useful, it can lead to issues when dealing
+            with soft dependencies. Some types might not exist at runtime, which
+            could lead to crashes.
         </p>
         <p>
-            A solution is to call <code>PatchAll()</code> while passing the class's type:
+            A solution is to call <code>PatchAll()</code> while passing the class's
+            type:
         </p>
+        <!-- prettier-ignore -->
         <CodeBlock lang="csharp">
 static void ApplyPatches()
 &lbrace;
@@ -152,48 +170,47 @@ static void ApplyPatches()
 &rbrace;
         </CodeBlock>
         <p>
-            Call this method to apply all patches.
-            It is recommended to apply them during <code>Awake()</code>.
+            Call this method to apply all patches. It is recommended to apply
+            them during <code>Awake()</code>.
         </p>
     </section>
 
     <section>
         <h2>Types of Patch</h2>
-        <p>
-            There are 3 types of patches that are available to developers:
-        </p>
+        <p>There are 3 types of patches that are available to developers:</p>
         <ul>
             <li><a href="#prefix">Prefix</a></li>
             <li><a href="#postfix">Postfix</a></li>
             <li><a href="#transpiler">Transpiler</a></li>
         </ul>
         <p>
-            Each offers a different use case, and should be used in their given cases.
+            Each offers a different use case, and should be used in their given
+            cases.
         </p>
     </section>
 
     <section>
         <h3 id="prefix">Prefix</h3>
         <p>
-            Prefixes are methods executed <b>before</b> the original method. They allow to run logic before the
-            original method, or replace the method entirely.
+            Prefixes are methods executed <b>before</b> the original method. They
+            allow to run logic before the original method, or replace the method
+            entirely.
         </p>
         <p>
-            As an example, we will simulate a survival game. We desire to add a "x5 damage weather", but the game
-            doesn't offer a built-in solution.
+            As an example, we will simulate a survival game. We desire to add a
+            "x5 damage weather", but the game doesn't offer a built-in solution.
         </p>
         <p>
-            To achieve this result, we will need to add the logic ourselves. After digging in the code, we find this method: 
+            To achieve this result, we will need to add the logic ourselves.
+            After digging in the code, we find this method:
         </p>
+        <!-- prettier-ignore -->
         <CodeBlock lang="csharp">
 void DamageEntity(Entity entity, int damage) &lbrace; /* ... */ &rbrace;
         </CodeBlock>
-        <p>
-            It is called when the game wants to apply damage to an entity.
-        </p>
-        <p>
-            To add our logic, we will need to create the prefix patch:
-        </p>
+        <p>It is called when the game wants to apply damage to an entity.</p>
+        <p>To add our logic, we will need to create the prefix patch:</p>
+        <!-- prettier-ignore -->
         <CodeBlock lang="csharp">
 [HarmonyPatch(nameof(DamageEntity)), HarmonyPrefix]
 private static void DamageEntity_Prefix()
@@ -202,12 +219,12 @@ private static void DamageEntity_Prefix()
 &rbrace;
         </CodeBlock>
         <p>
-            Each time an entity will be damaged, the game will print our message to the console.
-            However, this doesn't solve our issue. The entities still take their normal amount of damage.
+            Each time an entity will be damaged, the game will print our message
+            to the console. However, this doesn't solve our issue. The entities
+            still take their normal amount of damage.
         </p>
-        <p>
-            We will need to access and modify the arguments:
-        </p>
+        <p>We will need to access and modify the arguments:</p>
+        <!-- prettier-ignore -->
         <CodeBlock lang="csharp">
 [HarmonyPatch(nameof(DamageEntity)), HarmonyPrefix]
 private static void DamageEntity_Prefix(Entity entity, ref int damage)
@@ -216,14 +233,14 @@ private static void DamageEntity_Prefix(Entity entity, ref int damage)
 &rbrace;
         </CodeBlock>
         <p>
-            And we did it! Each time the game will damage an entity, our code will multiply the incoming damage by 5.
+            And we did it! Each time the game will damage an entity, our code
+            will multiply the incoming damage by 5.
         </p>
         <p>
             Alternatively, we might desire to ignore any attack weaker than 5.
         </p>
-        <p>
-            We will need to tell Harmony to skip the original method:
-        </p>
+        <p>We will need to tell Harmony to skip the original method:</p>
+        <!-- prettier-ignore -->
         <CodeBlock lang="csharp">
 [HarmonyPatch(nameof(DamageEntity)), HarmonyPrefix]
 private static bool DamageEntity_Prefix(Entity entity, int damage)
@@ -241,25 +258,28 @@ private static bool DamageEntity_Prefix(Entity entity, int damage)
     <section>
         <h3 id="postfix">Postfix</h3>
         <p>
-            Postfixes are methods executed <b>after</b> the original method. They allow to run logic after the original method,
-            or modify the method's output.  
+            Postfixes are methods executed <b>after</b> the original method. They
+            allow to run logic after the original method, or modify the method's
+            output.
         </p>
         <p>
-            As an example, we will simulate a factory game. We want to add a random nickname before our machines' name,
-            but the game doesn't offer a built-in solution.
+            As an example, we will simulate a factory game. We want to add a
+            random nickname before our machines' name, but the game doesn't
+            offer a built-in solution.
         </p>
         <p>
-            To achieve this result, we will need to add the logic ourselves. After digging in the code, we find this method:
+            To achieve this result, we will need to add the logic ourselves.
+            After digging in the code, we find this method:
         </p>
+        <!-- prettier-ignore -->
         <CodeBlock lang="csharp">
 string GetName(Machine machine) &lbrace; /* ... */ &rbrace;
         </CodeBlock>
         <p>
             It is called when the game wants to display the name of the machine.
         </p>
-        <p>
-            To add our logic, we will need to create the postfix patch:
-        </p>
+        <p>To add our logic, we will need to create the postfix patch:</p>
+        <!-- prettier-ignore -->
         <CodeBlock lang="csharp">
 [HarmonyPatch(nameof(GetName)), HarmonyPostfix]
 private static void GetName_Postfix()
@@ -268,12 +288,12 @@ private static void GetName_Postfix()
 &rbrace;
         </CodeBlock>
         <p>
-            Each time the game displays the name of a machine, our message will be printed to the console.
-            However, this doesn't solve our issue. The machines still display their generic name.
+            Each time the game displays the name of a machine, our message will
+            be printed to the console. However, this doesn't solve our issue.
+            The machines still display their generic name.
         </p>
-        <p>
-            We will need to access and modify the arguments:
-        </p>
+        <p>We will need to access and modify the arguments:</p>
+        <!-- prettier-ignore -->
         <CodeBlock lang="csharp">
 [HarmonyPatch(nameof(GetName)), HarmonyPostfix]
 private static void GetName_Postfix(ref string __result)
@@ -285,19 +305,24 @@ private static void GetName_Postfix(ref string __result)
 &rbrace;
         </CodeBlock>
         <p>
-            And we did it! Each time the game will display the name of a machine, our code will add
-            a random nickname to it.
+            And we did it! Each time the game will display the name of a
+            machine, our code will add a random nickname to it.
         </p>
     </section>
 
     <section>
         <h3 id="transpiler">Transpiler</h3>
         <p>
-            Transpilers are methods that modifies the code of the original method. They allow to run complex logic within a method.
+            Transpilers are methods that modifies the code of the original
+            method. They allow to run complex logic within a method.
         </p>
         <WarningTip>
-            Transpilers should only be used when simpler patching methods are insufficient. This method requires an understanding
-            of <a href="https://en.wikipedia.org/wiki/Common_Intermediate_Language">Common Intermediate Language</a>.
+            Transpilers should only be used when simpler patching methods are
+            insufficient. This method requires an understanding of <a
+                href="https://en.wikipedia.org/wiki/Common_Intermediate_Language"
+            >
+                Common Intermediate Language
+            </a>.
         </WarningTip>
         <i>Coming soon</i>
     </section>

@@ -23,9 +23,12 @@
     <section>
         <h1>PHP PDO</h1>
         <p>
-            <a href="https://www.php.net/manual/en/book.pdo.php" target="_blank"
-                >PDO</a
-            > is an extension of PHP that defines an interface for accessing databases
+            <a
+                href="https://www.php.net/manual/en/book.pdo.php"
+                target="_blank"
+            >
+                PDO
+            </a> is an extension of PHP that defines an interface for accessing databases
             through PHP. It allows to switch the underlying database without having
             to modify the code itself.
         </p>
@@ -47,25 +50,29 @@
             The external code would simply need to run the following code in
             order to directly call procedures and functions:
         </p>
+        <!-- prettier-ignore -->
         <CodeBlock lang="php">
 $a = 10;
 $b = "0x0";
 PDO_Manager::call_procedure("test", $a, $b, null);
         </CodeBlock>
         <p>
-            Automatically, the manager would create the query needed, and execute it.
-            This approach allows the callers to ignore the type conversions. The class
-            would automatically convert PHP values into SQL values. For example, it would
-            convert <code>null</code> into <code>NULL</code>, or booleans into <code>0</code> or <code>1</code>.
+            Automatically, the manager would create the query needed, and
+            execute it. This approach allows the callers to ignore the type
+            conversions. The class would automatically convert PHP values into
+            SQL values. For example, it would convert <code>null</code> into
+            <code>NULL</code>, or booleans into <code>0</code> or
+            <code>1</code>.
         </p>
     </section>
     <section>
         <h2>PDO Object</h2>
         <p>
-            When we started the project, the main issue was the tight coupling between
-            PHP and SQL. When using PDO, the properties' name would be used as the SQL
-            columns.
+            When we started the project, the main issue was the tight coupling
+            between PHP and SQL. When using PDO, the properties' name would be
+            used as the SQL columns.
         </p>
+        <!-- prettier-ignore -->
         <CodeBlock lang="php">
 class User
 &lbrace;
@@ -75,18 +82,20 @@ class User
 &rbrace;
         </CodeBlock>
         <p>
-            The coupling prevents both sides from applying their naming preferences.
-            PHP would prefer to use <code>$Id</code>, but SQL would prefer to use <code>idUser</code>.
+            The coupling prevents both sides from applying their naming
+            preferences. PHP would prefer to use <code>$Id</code>, but SQL would
+            prefer to use <code>idUser</code>.
         </p>
         <p>
             This becomes inviable, specially two different teams are working on
-            either side. As soon as you want to apply a new naming preference, it requires
-            changes across the entire codebase.
+            either side. As soon as you want to apply a new naming preference,
+            it requires changes across the entire codebase.
         </p>
         <p>
             To solve this issue, we had to add metadata to the properties to
             bridge the gap:
         </p>
+        <!-- prettier-ignore -->
         <CodeBlock lang="php">
 class User extends PDO_Object
 &lbrace;
@@ -101,15 +110,15 @@ class User extends PDO_Object
 &rbrace;
         </CodeBlock>
         <p>
-            The attribute <code>PDO_Object_id</code> allows to assign the column's name
-            to the property, without worrying about it's name.
-            
+            The attribute <code>PDO_Object_id</code> allows to assign the column's
+            name to the property, without worrying about it's name.
         </p>
         <p>
             It also allows to have type safety that are more understandable than
             before. Instead of taking a <code>map</code>, functions can require
             a certain object type:
         </p>
+        <!-- prettier-ignore -->
         <CodeBlock lang="php">
 // Assumes the array has the correct values
 function updateUser(array $user): void &lbrace; /* ... */ &rbrace;
@@ -124,6 +133,7 @@ function updateUser(User $user): void &lbrace; /* ... */ &rbrace;
             Whilst adding support for custom queries, I also added helper
             functions to create them:
         </p>
+        <!-- prettier-ignore -->
         <CodeBlock lang="php">
 // Instead of this:
 User::select(
@@ -142,27 +152,38 @@ User::select(
 );
         </CodeBlock>
         <p>
-            The methods allow to hide the exact implementation of the query.
-            If the database had to change, these methods could change their inner
+            The methods allow to hide the exact implementation of the query. If
+            the database had to change, these methods could change their inner
             workings to suit the new database.
         </p>
         <LearnMoreTip>
-            This approach of query building works, but is pretty naïve. A better approach would be to utilize
-            the <a href="https://refactoring.guru/design-patterns/builder" target="_blank">Builder pattern</a>.
+            This approach of query building works, but is pretty naïve. A better
+            approach would be to utilize the <a
+                href="https://refactoring.guru/design-patterns/builder"
+                target="_blank"
+            >
+                Builder pattern
+            </a>.
         </LearnMoreTip>
     </section>
     <section>
         <h2>Conclusion</h2>
         <p>
-            This project has taught me how to create an <a href="https://en.wikipedia.org/wiki/Object%E2%80%93relational_mapping" target="_blank">Object-relational mapping</a>
+            This project has taught me how to create an <a
+                href="https://en.wikipedia.org/wiki/Object%E2%80%93relational_mapping"
+                target="_blank"
+            >
+                Object-relational mapping
+            </a>
             from scratch, before even knowing what they were!
         </p>
         <p>
-            This outlines how useful oriented-object can be at handling object related problems.
+            This outlines how useful oriented-object can be at handling object
+            related problems.
         </p>
         <WarningTip>
-            Sadly, this idea was never made into a ready-to-use library. Concepts were made,
-            but they were either abandoned or deprecated.
+            Sadly, this idea was never made into a ready-to-use library.
+            Concepts were made, but they were either abandoned or deprecated.
         </WarningTip>
     </section>
 </article>

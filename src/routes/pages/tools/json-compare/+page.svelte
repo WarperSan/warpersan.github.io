@@ -1,7 +1,7 @@
 <script>
-    import { asset } from "\$app/paths";
-
+    import { asset } from "$app/paths";
 </script>
+
 <svelte:head>
     <meta name="keywords" content="JSON, Compare, Solve" />
     <meta
@@ -10,16 +10,41 @@
     />
 
     <title>JSON Compare</title>
-    <link rel="icon" type="image/x-icon" href={asset("/assets/images/icons/json.png")} />
+    <link
+        rel="icon"
+        type="image/x-icon"
+        href={asset("/assets/images/icons/json.png")}
+    />
 
-    <link href={asset("/styles/pages/json-compare/main.css")} rel="stylesheet" />
-    <link href={asset("/styles/pages/json-compare/inputs.css")} rel="stylesheet" />
-    <link href={asset("/styles/pages/json-compare/outputs.css")} rel="stylesheet" />
-    <link href={asset("/styles/pages/json-compare/buttons.css")} rel="stylesheet" />
-    <link href={asset("/styles/pages/json-compare/error.css")} rel="stylesheet" />
-    <script src={asset("/scripts/pages/json-compare/AdditionChecker.js")}></script>
-    <script src={asset("/scripts/pages/json-compare/RemovalChecker.js")}></script>
-    <script src={asset("/scripts/pages/json-compare/ChangesChecker.js")}></script>
+    <link
+        href={asset("/styles/pages/json-compare/main.css")}
+        rel="stylesheet"
+    />
+    <link
+        href={asset("/styles/pages/json-compare/inputs.css")}
+        rel="stylesheet"
+    />
+    <link
+        href={asset("/styles/pages/json-compare/outputs.css")}
+        rel="stylesheet"
+    />
+    <link
+        href={asset("/styles/pages/json-compare/buttons.css")}
+        rel="stylesheet"
+    />
+    <link
+        href={asset("/styles/pages/json-compare/error.css")}
+        rel="stylesheet"
+    />
+    <script
+        src={asset("/scripts/pages/json-compare/AdditionChecker.js")}
+    ></script>
+    <script
+        src={asset("/scripts/pages/json-compare/RemovalChecker.js")}
+    ></script>
+    <script
+        src={asset("/scripts/pages/json-compare/ChangesChecker.js")}
+    ></script>
     <script src={asset("/scripts/pages/json-compare/script.js")}></script>
 </svelte:head>
 
@@ -30,15 +55,13 @@
                 <div class="input-group">
                     <textarea
                         id="originalInput"
-                        placeholder="Paste the original JSON"
-                    ></textarea>
+                        placeholder="Paste the original JSON"></textarea>
                     <label for="">Original</label>
                 </div>
                 <div class="input-group">
                     <textarea
                         id="modifiedInput"
-                        placeholder="Paste the modified JSON"
-                    ></textarea>
+                        placeholder="Paste the modified JSON"></textarea>
                     <label for="">Modified</label>
                 </div>
             </div>
@@ -52,8 +75,10 @@
                     <label
                         for=""
                         title="Content removed from the original JSON"
-                        style="color: red;">Removed</label
+                        style="color: red;"
                     >
+                        Removed
+                    </label>
                 </div>
                 <div class="output-group">
                     <textarea
@@ -64,8 +89,10 @@
                     <label
                         for=""
                         title="Content changed from the original JSON"
-                        style="color: orange;">Changed</label
+                        style="color: orange;"
                     >
+                        Changed
+                    </label>
                 </div>
                 <div class="output-group">
                     <textarea
@@ -76,8 +103,10 @@
                     <label
                         for=""
                         title="Content added by the modified JSON"
-                        style="color: green;">Added</label
+                        style="color: green;"
                     >
+                        Added
+                    </label>
                 </div>
             </div>
         </div>

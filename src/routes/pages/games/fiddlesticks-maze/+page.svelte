@@ -1,9 +1,8 @@
 <script>
     import { asset } from "$app/paths";
-    import WarningTip from "$lib/components/Tips/WarningTip.svelte";
     import WebGLPlayer from "$lib/components/WebGLPlayer.svelte";
-
 </script>
+
 <svelte:head>
     <title>FiddleSticks' Maze</title>
     <link
@@ -39,8 +38,10 @@
         <p>
             Everything was made by me and my <a
                 href="https://github.com/HJETT"
-                target="_blank">colleague</a
-            >. Although it was a teamwork, I mostly handled the technical
+                target="_blank"
+            >
+                colleague
+            </a>. Although it was a teamwork, I mostly handled the technical
             structure of the project while he handled the creative aspect of the
             project.
         </p>
@@ -55,14 +56,17 @@
     </section>
     <section>
         <div style="display: flex; justify-content: center;">
-            <WebGLPlayer pc src={asset("/assets/builds/FiddleStick-Maze/index.html")} />
+            <WebGLPlayer
+                pc
+                src={asset("/assets/builds/FiddleStick-Maze/index.html")}
+            />
         </div>
-        <WarningTip>This game is compatible on PC.</WarningTip>
         <p>
             If you want to download the game or support it, you can find it <a
                 href="https://warpersan.itch.io/fiddlesticks-maze"
-                >here</a
-            >.
+            >
+                here
+            </a>.
         </p>
     </section>
 </article>

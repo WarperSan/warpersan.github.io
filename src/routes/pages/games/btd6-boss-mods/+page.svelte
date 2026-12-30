@@ -1,7 +1,7 @@
 <script>
-    import { asset } from "\$app/paths";
-
+    import { asset } from "$app/paths";
 </script>
+
 <svelte:head>
     <title>BTD6 Boss Mods</title>
     <link
@@ -37,23 +37,22 @@
         </ul>
 
         <p>
-            But there were no mod for modded bosses (<i
-                >except from DatJaneDoe, but they were mostly private</i
-            >).
+            But there were no mod for modded bosses (<i>
+                except from DatJaneDoe, but they were mostly private
+            </i>).
         </p>
     </section>
     <section>
         <h2 id="boss-pack">Boss Pack</h2>
         <p>
             On January 10, 2023, I released the "first" boss mod:
-            <a
-                href="https://github.com/WarperSan/BossPack"
-                text="Boss Pack | Source Code"><strong>Boss Pack</strong></a
-            >. And it went as bad as expected. The first Youtuber who played it
-            directly found several glitches. A sad moment, to be totally honest.
-            Sadly, I have no picture for this era. The only things I could find
-            are videos from Youtubers who played the mod. In this version, the
-            user could only pick one boss per round.
+            <a href="https://github.com/WarperSan/BossPack">
+                <strong>Boss Pack</strong>
+            </a>. And it went as bad as expected. The first Youtuber who played
+            it directly found several glitches. A sad moment, to be totally
+            honest. Sadly, I have no picture for this era. The only things I
+            could find are videos from Youtubers who played the mod. In this
+            version, the user could only pick one boss per round.
         </p>
 
         <iframe src="https://www.youtube.com/embed/AAkfuAW8JXw"></iframe>
@@ -88,11 +87,10 @@
         <h2 id="boss-intergration">Boss Integration</h2>
         <p>
             On June 26, 2023, the new API was
-            <a
-                href="https://github.com/WarperSan/BossIntegration"
-                text="Boss Integration | Source Code">released</a
-            >! This version of the API is way better than the previous one. Here
-            is the same code, but from the new API:
+            <a href="https://github.com/WarperSan/BossIntegration">
+                released
+            </a>! This version of the API is way better than the previous one.
+            Here is the same code, but from the new API:
         </p>
 
         <script
@@ -131,31 +129,45 @@
     <section>
         <h3 id="gallery">Gallery</h3>
         <img
-            src={asset("/assets/images/pages/btd6-boss-mods/v0.1-boss-menu.png")}
+            src={asset(
+                "/assets/images/pages/btd6-boss-mods/v0.1-boss-menu.png",
+            )}
             title="First ever version of the boss menu"
         />
         <img
-            src={asset("/assets/images/pages/btd6-boss-mods/v0.2-boss-menu.png")}
+            src={asset(
+                "/assets/images/pages/btd6-boss-mods/v0.2-boss-menu.png",
+            )}
             title="Version darker and with a description"
         />
         <img
-            src={asset("/assets/images/pages/btd6-boss-mods/boss-special-effect-border-with.png")}
+            src={asset(
+                "/assets/images/pages/btd6-boss-mods/boss-special-effect-border-with.png",
+            )}
             title="Small box showing the special effects of the boss (Effects)"
         />
         <img
-            src={asset("/assets/images/pages/btd6-boss-mods/boss-special-effects-border-without.png")}
+            src={asset(
+                "/assets/images/pages/btd6-boss-mods/boss-special-effects-border-without.png",
+            )}
             title="Small box showing the special effects of the boss (No Effects)"
         />
         <img
-            src={asset("/assets/images/pages/btd6-boss-mods/boss-special-effects-with.png")}
+            src={asset(
+                "/assets/images/pages/btd6-boss-mods/boss-special-effects-with.png",
+            )}
             title="Special effects of the boss (no box)"
         />
         <img
-            src={asset("/assets/images/pages/btd6-boss-mods/boss-button-test-0.png")}
+            src={asset(
+                "/assets/images/pages/btd6-boss-mods/boss-button-test-0.png",
+            )}
             title="First position of the boss button"
         />
         <img
-            src={asset("/assets/images/pages/btd6-boss-mods/in-game-boss-bars.png")}
+            src={asset(
+                "/assets/images/pages/btd6-boss-mods/in-game-boss-bars.png",
+            )}
             title="The mod shows the bosses HP with their own health bar"
         />
         <img
@@ -163,23 +175,33 @@
             title="Final look of the boss menu"
         />
         <img
-            src={asset("/assets/images/pages/btd6-boss-mods/boss-menu-icon-test-0.png")}
+            src={asset(
+                "/assets/images/pages/btd6-boss-mods/boss-menu-icon-test-0.png",
+            )}
             title="First option tried while making the boss icon in the select menu"
         />
         <img
-            src={asset("/assets/images/pages/btd6-boss-mods/boss-menu-icon-test-1.png")}
+            src={asset(
+                "/assets/images/pages/btd6-boss-mods/boss-menu-icon-test-1.png",
+            )}
             title="Second option tried while making the boss icon in the select menu"
         />
         <img
-            src={asset("/assets/images/pages/btd6-boss-mods/boss-menu-icon-test-2.png")}
+            src={asset(
+                "/assets/images/pages/btd6-boss-mods/boss-menu-icon-test-2.png",
+            )}
             title="Third option tried while making the boss icon in the select menu"
         />
         <img
-            src={asset("/assets/images/pages/btd6-boss-mods/v0-boss-toggle-menu.png")}
+            src={asset(
+                "/assets/images/pages/btd6-boss-mods/v0-boss-toggle-menu.png",
+            )}
             title="First version of the boss toggle menu"
         />
         <img
-            src={asset("/assets/images/pages/btd6-boss-mods/v1-boss-toggle-menu.png")}
+            src={asset(
+                "/assets/images/pages/btd6-boss-mods/v1-boss-toggle-menu.png",
+            )}
             title="Second version of the boss toggle menu"
         />
     </section>

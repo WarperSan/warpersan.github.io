@@ -49,8 +49,9 @@
                 <button
                     type="submit"
                     class="bg-[var(--button-primary)] rounded-2xl p-4 transition-[var(--transition-delay)] hover:text-[color:var(--hover-text)] hover:bg-[var(--hover-background)]"
-                    >Submit</button
                 >
+                    Submit
+                </button>
             </div>
         </form>
     </section>

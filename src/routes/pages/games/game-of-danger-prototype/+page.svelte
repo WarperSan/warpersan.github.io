@@ -1,6 +1,5 @@
 <script>
     import { asset } from "$app/paths";
-    import WarningTip from "$lib/components/Tips/WarningTip.svelte";
     import WebGLPlayer from "$lib/components/WebGLPlayer.svelte";
 </script>
 
@@ -49,12 +48,12 @@
                 src={asset("/assets/builds/GameOfDanger-Prototype/index.html")}
             />
         </div>
-        <WarningTip>This game is compatible on PC.</WarningTip>
         <p>
             If you want to download the game or support it, you can find it <a
                 href="https://warpersan.itch.io/game-of-danger"
-                >here</a
-            >.
+            >
+                here
+            </a>.
         </p>
     </section>
 </article>

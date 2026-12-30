@@ -20,9 +20,9 @@
             This project is pretty odd in comparison to the rest. I love Pokémon
             and I can code, so I thought of making a Pokémon Bot that would play
             the entirety of Pokémon HeartGold for me. I liked this project,
-            since I had to examine hexadecimal values <i
-                >primarily from memory</i
-            >
+            since I had to examine hexadecimal values <i>
+                primarily from memory
+            </i>
             and determine what address represented what attribute of the game.
         </p>
     </section>
@@ -55,15 +55,17 @@
             decompiled the ROM using
             <a
                 href="https://projectpokemon.org/home/files/file/4421-ds-pokemon-rom-editor"
-                >DSPRE</a
-            >. Afterward, I looked how the game manages the map and could find
-            and decode the collisions. This is where the project truly starts.
+            >
+                DSPRE
+            </a>. Afterward, I looked how the game manages the map and could
+            find and decode the collisions. This is where the project truly
+            starts.
         </p>
     </section>
     <section>
-        <h3>Pathfinding</h3>
+        <h3>Path finding</h3>
         <p>
-            Then, I applied a pathfinding algorithm to determines the shortest
+            Then, I applied a path finding algorithm to determines the shortest
             path. In order to make the bot smarter, I made it so that it avoids
             grass as much as possible. My plan for the bot wasn't to have one
             bot doing all the hard lifting. I would have separated the work into
@@ -88,10 +90,8 @@
 
             <br /><br />
             You can find the source code
-            <a
-                href="https://github.com/WarperSan/Pokemon-Bot"
-                text="Source Code">here</a
-            >, if you want to see.
+            <a href="https://github.com/WarperSan/Pokemon-Bot"> here </a>, if
+            you want to see.
         </p>
 
         <iframe src="https://www.youtube.com/embed/FrP4vGXR9pc"></iframe>
