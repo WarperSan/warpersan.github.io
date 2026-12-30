@@ -48,6 +48,7 @@
                 tag="PHP"
                 readTime={Temporal.Duration.from({ minutes: 5 })}
             />
+            <hr />
             <ArticleItem
                 href={resolve("/pages/articles/compact-chess")}
                 title="Compacting Chess"
