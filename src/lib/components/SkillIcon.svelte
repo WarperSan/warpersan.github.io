@@ -8,78 +8,131 @@
         text: string;
     }
 
-    function findSkill(skill: string): Skill | null {
-        if (skill == "csharp")
-            return { iconClass: "devicon-csharp-plain", text: "C#" };
-        if (skill == "php")
-            return { iconClass: "devicon-php-plain", text: "PHP" };
-        if (skill == "js" || skill == "javascript")
-            return {
-                iconClass: "devicon-javascript-plain",
-                text: "JavaScript",
-            };
-        if (skill == "ts" || skill == "typescript")
-            return {
+    const UNKNOWN_SKILL: Skill = {
+        iconClass: "devicon-unknown",
+        text: "???",
+    };
+
+    const SKILLS: Map<String, Skill> = new Map([
+        ["csharp", { iconClass: "devicon-csharp-plain", text: "C#" }],
+        ["cpp", { iconClass: "devicon-cplusplus-plain", text: "C++" }],
+        [
+            "ts",
+            {
                 iconClass: "devicon-typescript-plain",
                 text: "TypeScript",
-            };
-        if (skill == "haxe")
-            return { iconClass: "devicon-haxe-plain", text: "Haxe" };
-        if (skill == "lua")
-            return { iconClass: "devicon-lua-plain", text: "Lua" };
-        if (skill == "java")
-            return { iconClass: "devicon-java-plain", text: "Java" };
-        if (skill == "cpp")
-            return { iconClass: "devicon-cplusplus-plain", text: "C++" };
-        if (skill == "html")
-            return { iconClass: "devicon-html5-plain", text: "HTML" };
-        if (skill == "css")
-            return { iconClass: "devicon-css3-plain", text: "CSS" };
-        if (skill == "bash")
-            return { iconClass: "devicon-bash-plain", text: "Bash" };
-        if (skill == "markdown")
-            return { iconClass: "devicon-markdown-plain", text: "Markdown" };
-        if (skill == "nodejs" || skill == "node")
-            return { iconClass: "devicon-nodejs-plain", text: "NodeJS" };
-        if (skill == "jquery")
-            return { iconClass: "devicon-jquery-plain", text: "JQuery" };
-        if (skill == "react")
-            return { iconClass: "devicon-react-plain", text: "React" };
-        if (skill == "codeigniter")
-            return {
+            },
+        ],
+        ["js", { iconClass: "devicon-javascript-plain", text: "JavaScript" }],
+        ["java", { iconClass: "devicon-java-plain", text: "Java" }],
+        ["rust", { iconClass: "devicon-rust-plain", text: "Rust" }],
+        ["php", { iconClass: "devicon-php-plain", text: "PHP" }],
+        ["lua", { iconClass: "devicon-lua-plain", text: "Lua" }],
+        ["html", { iconClass: "devicon-html5-plain", text: "HTML" }],
+        ["css", { iconClass: "devicon-css3-plain", text: "CSS" }],
+        ["python", { iconClass: "devicon-python-plain", text: "Python" }],
+        ["bash", { iconClass: "devicon-bash-plain", text: "Bash" }],
+        [
+            "markdown",
+            {
+                iconClass: "devicon-markdown-plain",
+                text: "Markdown",
+            },
+        ],
+        [
+            "nodejs",
+            {
+                iconClass: "devicon-nodejs-plain",
+                text: "NodeJS",
+            },
+        ],
+        [
+            "jquery",
+            {
+                iconClass: "devicon-jquery-plain",
+                text: "JQuery",
+            },
+        ],
+        [
+            "react",
+            {
+                iconClass: "devicon-react-plain",
+                text: "React",
+            },
+        ],
+        [
+            "codeigniter",
+            {
                 iconClass: "devicon-codeigniter-plain",
                 text: "CodeIgniter",
-            };
-        if (skill == "mysql")
-            return { iconClass: "devicon-azuresqldatabase-plain", text: "MySQL" };
-        if (skill == "mongodb" || skill == "mongo")
-            return { iconClass: "devicon-mongodb-plain", text: "MongoDB" };
-        if (skill == "github")
-            return { iconClass: "devicon-github-plain", text: "GitHub" };
-        if (skill == "git")
-            return { iconClass: "devicon-git-plain", text: "Git" };
-        if (skill == "windows" || skill == "windows11")
-            return { iconClass: "devicon-windows11-plain", text: "Windows" };
-        if (skill == "linux")
-            return { iconClass: "devicon-linux-plain", text: "Linux" };
-        if (skill == "docker")
-            return { iconClass: "devicon-docker-plain", text: "Docker" };
-        if (skill == "jira")
-            return { iconClass: "devicon-jira-plain", text: "Jira" };
-        if (skill == "slack")
-            return { iconClass: "devicon-slack-plain", text: "Slack" };
-        if (skill == "sonarqube")
-            return { iconClass: "devicon-sonarqube-plain", text: "SonarQube" };
-        if (skill == "swagger")
-            return { iconClass: "devicon-swagger-plain", text: "Swagger" };
-        if (skill == "unity")
-            return { iconClass: "devicon-unity-plain", text: "Unity" };
-        return null;
-    }
+            },
+        ],
+        [
+            "mysql",
+            {
+                iconClass: "devicon-mysql-plain",
+                text: "MySQL",
+            },
+        ],
+        [
+            "mongodb",
+            {
+                iconClass: "devicon-mongodb-plain",
+                text: "MongoDB",
+            },
+        ],
+        [
+            "github",
+            {
+                iconClass: "devicon-github-plain",
+                text: "GitHub",
+            },
+        ],
+        ["git", { iconClass: "devicon-git-plain", text: "Git" }],
+        [
+            "windows",
+            {
+                iconClass: "devicon-windows11-plain",
+                text: "Windows",
+            },
+        ],
+        ["linux", { iconClass: "devicon-linux-plain", text: "Linux" }],
+        ["docker", { iconClass: "devicon-docker-plain", text: "Docker" }],
+        [
+            "sonarqube",
+            {
+                iconClass: "devicon-sonarqube-plain",
+                text: "SonarQube",
+            },
+        ],
+        [
+            "swagger",
+            {
+                iconClass: "devicon-swagger-plain",
+                text: "Swagger",
+            },
+        ],
+        ["jira", { iconClass: "devicon-jira-plain", text: "Jira" }],
+        ["slack", { iconClass: "devicon-slack-plain", text: "Slack" }],
+        [
+            "unity",
+            {
+                iconClass: "devicon-unity-plain",
+                text: "Unity",
+            },
+        ],
+        [
+            "unreal",
+            {
+                iconClass: "devicon-unrealengine-plain",
+                text: "Unreal Engine",
+            },
+        ],
+    ]);
 
     const { skill }: Props = $props();
     // svelte-ignore state_referenced_locally
-    const skillData = findSkill(skill);
+    const skillData = SKILLS.get(skill) ?? UNKNOWN_SKILL;
 </script>
 
 {#if skillData != null}
@@ -118,6 +171,7 @@
         bottom: -0.5rem;
 
         user-select: none;
+        white-space: nowrap;
 
         display: inline-flex;
         justify-content: center;
@@ -133,5 +187,9 @@
     .skill:hover span {
         opacity: 1;
         transform: translateY(0);
+    }
+
+    .devicon-unknown:before {
+        content: "?";
     }
 </style>
