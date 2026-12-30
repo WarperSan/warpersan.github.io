@@ -28,8 +28,7 @@
         <h2>Piece Representation</h2>
 
         <p>
-            The first obstacle was to be able to identify the piece type. It is
-            possible to represent the board in a 64 bits manner, but it would
+            The first obstacle was to be able to identify the piece type. It is possible to represent the board where each tile is 1 bit. However, it would
             only tell you if there is a piece, not which one. To solve this, you
             start by enumerating the possible pieces:
         </p>

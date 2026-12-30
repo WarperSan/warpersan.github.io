@@ -12,7 +12,6 @@
 <a
     class="flex flex-col overflow-hidden bg-[var(--background-body)] border-[color:var(--border-input)] no-underline transition-all duration-[var(--transition-delay)] ease-[ease-in-out] rounded-2xl border-2 border-solid select-none hover:-translate-y-1 focus:-translate-y-1 hover:shadow-[0_15px_25px_-5px_var(--border-input)] focus:shadow-[0_15px_25px_-5px_var(--border-input)] hover:border-[color:var(--hover-border)] focus:border-[color:var(--hover-border)]"
     {href}
-    target="_blank"
 >
     <div class="flex h-3/5">
         <img

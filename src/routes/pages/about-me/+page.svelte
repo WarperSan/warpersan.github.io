@@ -10,7 +10,7 @@
     <section>
         <h1>About me</h1>
         <p>
-            I'm WarperSan. I am a Canadian programmer that loves to dig into
+            I am a Canadian programmer that loves to dig into
             libraries. I specialize myself in game development, and back-end web
             development. I enjoy creating libraries and tools that can be used
             by other developers. I try my best to keep my work both efficient
